@@ -10,7 +10,7 @@
 
 **升到 1.1.0 需要手动装一次**，因为 1.0 没有更新通道。从 1.1 往后的版本都能在程序里自动升级，不用再来仓库手动下。
 
-校验 SHA256：`5F7C0F38B2E0C1A0E5C4FFD3C3D7A0F3EF2E9DF2EEB4B0D4B8E8A0B0E0D0F0`（以 Release 页面 `latest.yml` 的 sha512 为准，程序更新时自动校验）
+校验 SHA256：`40B69BCA31510CF92154E71FDC5C8F16D8DBDBE1B2EBFB18969349381E967213`，程序更新时另按 latest.yml 的 sha512 自动校验。
 
 ## 历史版本 1.0.0
 
