@@ -16,3 +16,8 @@
 
 安装版：[YueXue_1.0.0_setup.exe](https://github.com/lzm-Python/yuexue/releases/download/v1.0.0/YueXue_1.0.0_setup.exe)，79,310,450 字节
 便携版：[YueXue_1.0.0_portable.exe](https://github.com/lzm-Python/yuexue/releases/download/v1.0.0/YueXue_1.0.0_portable.exe)，72,024,420 字节
+## 源码
+
+完整源码在 `desktop/` 目录下：`main.js` 是主进程，`app/index.html` 是全部界面与数据，`app/audio/` 是 160 条发音音频，`build/icon.ico` 是应用图标，`_build_content.py` 负责生成 index.html，`_verify.py` 校验音频与数据完整性。
+
+本地跑起来：装 Node 后在 `desktop` 下执行 `npm install`，然后 `npm start` 预览，`npm run build` 出安装包。打包会在 `dist/` 生成 `YueXue-<版本>-setup.exe` 与 `latest.yml`，两个都传进对应 Release，程序就能自动发现新版本。
