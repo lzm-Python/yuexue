@@ -21,3 +21,9 @@
 完整源码在 `desktop/` 目录下：`main.js` 是主进程，`app/index.html` 是全部界面与数据，`app/audio/` 是 160 条发音音频，`build/icon.ico` 是应用图标，`_build_content.py` 负责生成 index.html，`_verify.py` 校验音频与数据完整性。
 
 本地跑起来：装 Node 后在 `desktop` 下执行 `npm install`，然后 `npm start` 预览，`npm run build` 出安装包。打包会在 `dist/` 生成 `YueXue-<版本>-setup.exe` 与 `latest.yml`，两个都传进对应 Release，程序就能自动发现新版本。
+
+## 许可
+
+本项目采用 MIT 许可，全文见 [LICENSE](LICENSE)。可自由使用、修改、商用与闭源分发，只需保留版权与许可声明；作者不对使用后果承担责任。
+
+第三方组件不适用上述许可：Electron 遵循 MIT，Node.js 运行时遵循 MIT，拼音数据与 160 条发音音频为本项目自有，如有引用外部语料会在提交记录里注明。
