@@ -1,5 +1,6 @@
-/* 粤学网页版 · 离线缓存 */
-const CACHE = 'yuexue-v1';
+/* 粤学网页版 · 离线缓存
+   页面走网络优先（保证更新能拿到），音频等静态资源走缓存优先（省流量、可离线）。 */
+const CACHE = 'yuexue-v2';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (e) {
@@ -21,6 +22,25 @@ self.addEventListener('fetch', function (e) {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
+  // 页面导航：网络优先，断网时回落缓存
+  if (req.mode === 'navigate') {
+    e.respondWith(
+      fetch(req).then(function (res) {
+        if (res && res.status === 200) {
+          const copy = res.clone();
+          caches.open(CACHE).then(function (c) { c.put('./index.html', copy); });
+        }
+        return res;
+      }).catch(function () {
+        return caches.match('./index.html').then(function (hit) {
+          return hit || caches.match('./');
+        });
+      })
+    );
+    return;
+  }
+
+  // 其他资源：缓存优先
   e.respondWith(
     caches.match(req, { ignoreSearch: true }).then(function (hit) {
       if (hit) return hit;
@@ -30,8 +50,6 @@ self.addEventListener('fetch', function (e) {
           caches.open(CACHE).then(function (c) { c.put(req, copy); });
         }
         return res;
-      }).catch(function () {
-        return caches.match('./index.html');
       });
     })
   );
