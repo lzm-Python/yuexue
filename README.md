@@ -12,8 +12,19 @@
 
 校验 SHA256：`40B69BCA31510CF92154E71FDC5C8F16D8DBDBE1B2EBFB18969349381E967213`，程序更新时另按 latest.yml 的 sha512 自动校验。
 
-## 历史版本 1.0.0
+## 网页版（免安装）
 
+直接打开：https://lzm-python.github.io/yuexue/
+
+不用装东西，手机、平板、电脑浏览器都能用，内容和桌面版一致：十九个声母、五十三个韵母、九声六调、七十多个常用词汇、五组日常会话、词典检索、闪卡记忆，点一下就出声。
+
+- 手机浏览器里「添加到主屏幕」后会像 App 一样全屏打开，图标是粤学的红底白「粤」。
+- 打开过一次之后音频会存在本地，断网也能继续听。
+- 顶栏右上角「桌面版」跳到 Release 下载 Windows 安装包。
+
+网页版源码就在 `gh-pages` 分支根目录：`index.html` 是全部界面与数据，`audio/` 是同一批 160 条发音，`manifest.webmanifest` 与 `sw.js` 负责离线缓存和主屏图标。这个分支上的文件就是线上实际运行的版本，改完推上去一分钟内生效。
+
+## 历史版本 1.0.0
 安装版：[YueXue_1.0.0_setup.exe](https://github.com/lzm-Python/yuexue/releases/download/v1.0.0/YueXue_1.0.0_setup.exe)，79,310,450 字节
 便携版：[YueXue_1.0.0_portable.exe](https://github.com/lzm-Python/yuexue/releases/download/v1.0.0/YueXue_1.0.0_portable.exe)，72,024,420 字节
 ## 源码
