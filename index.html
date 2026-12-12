@@ -125,6 +125,12 @@ p.sub{font-size:12px;color:var(--ink2);margin-bottom:16px;letter-spacing:.5px;}
 .fbtns button:hover{filter:brightness(.97);}
 .fprogress{font-size:12px;color:var(--ink2);letter-spacing:1px;}
 
+/* 关于 */
+.aboutbox{text-align:center;padding:36px 22px 40px;}
+.aboutbox .aname{font-size:26px;font-weight:800;color:var(--red);letter-spacing:6px;}
+.aboutbox .aver{font-size:12px;color:var(--ink2);margin-top:8px;letter-spacing:1px;}
+.aboutbox .acopy{font-size:13px;color:var(--ink);margin-top:20px;line-height:1.9;}
+.aboutbox .acopy b{color:var(--red);font-weight:600;}
 /* 底部提示 */
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);
   background:rgba(58,47,40,.94);color:#fff;padding:10px 20px;border-radius:12px;font-size:13px;
@@ -205,6 +211,7 @@ const VIEWS = [
   {k:'dialogues', n:'会话'},
   {k:'dict', n:'词典'},
   {k:'flash', n:'闪卡'},
+  {k:'about', n:'关于'},
 ];
 let cur = 'initials';
 (function initFromHash(){
@@ -234,6 +241,7 @@ function render(){
   if(cur === 'dialogues') return renderDialogues(w);
   if(cur === 'dict') return renderDict(w);
   if(cur === 'flash') return renderFlash(w);
+  if(cur === 'about') return renderAbout(w);
 }
 
 /* ---------- 声母 ---------- */
@@ -415,6 +423,20 @@ function renderFlash(w){
   say(it.a);
 }
 
+/* ---------- 关于 ---------- */
+function renderAbout(w){
+  w.innerHTML = '<h2 class="sec">关于</h2>'
+    + '<p class="sub">粤学 · 粤拼声母韵母与九声六调</p>'
+    + '<div class="panel aboutbox">'
+    + '<div class="aname">粤 学</div>'
+    + '<div class="aver">版本 1.1.0</div>'
+    + '<div class="acopy"><b>© 2026 Quiddre (LZM). All Rights Reserved.</b></div>'
+    + '<div class="acopy">本软件为 Quiddre 生态系统的一部分，遵循开源协议，30年不闭源。</div>'
+    + '</div>'
+    + '<div class="panel" style="text-align:center">'
+    + '<p class="sub" style="margin:0">粤语学习工具 · 160 条发音 · 十九声母 / 五十三韵母 / 九声六调</p>'
+    + '</div>';
+}
 /* ---------- 通用绑定 ---------- */
 function bindSpeak(root){
   root.querySelectorAll('[data-a]').forEach(function(el){
